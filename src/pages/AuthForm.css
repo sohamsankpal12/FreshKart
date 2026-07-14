@@ -1,0 +1,259 @@
+/* ── Form layout ── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Form group ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* label row — label + forgot link side by side */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #2d8653;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: #1a6b3c;
+  text-decoration: underline;
+}
+
+/* ── Input ── */
+.form-input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #111827;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.form-input:focus {
+  border-color: #2d8653;
+  box-shadow: 0 0 0 3px rgba(45, 134, 83, 0.1);
+  background: #fff;
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+/* error state */
+.has-error .form-input {
+  border-color: #ef4444;
+}
+
+.has-error .form-input:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+/* ── Input with toggle button ── */
+.input-wrapper {
+  position: relative;
+}
+
+.form-input.has-toggle {
+  padding-right: 46px;
+}
+
+.toggle-visibility {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  line-height: 1;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-visibility:focus-visible {
+  outline: 2px solid #2d8653;
+  border-radius: 4px;
+}
+
+/* ── Error message ── */
+.form-error {
+  font-size: 12px;
+  color: #ef4444;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Password strength ── */
+.strength-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.strength-fill {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.strength-fill::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: 2px;
+  transition: width 0.3s, background 0.3s;
+}
+
+.strength-fill.level-1::after { width: 25%; background: #ef4444; }
+.strength-fill.level-2::after { width: 50%; background: #f97316; }
+.strength-fill.level-3::after { width: 75%; background: #eab308; }
+.strength-fill.level-4::after { width: 100%; background: #22c55e; }
+
+.strength-label {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 44px;
+  color: #6b7280;
+}
+
+/* ── Checkbox ── */
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4b5563;
+  user-select: none;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2d8653;
+  cursor: pointer;
+}
+
+/* ── Primary button ── */
+.btn-primary {
+  height: 46px;
+  background: #2d8653;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  font-family: inherit;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #236844;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid rgba(45, 134, 83, 0.4);
+  outline-offset: 2px;
+}
+
+/* ── Spinner ── */
+.btn-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Alert banners ── */
+.alert {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* ── Test credentials hint ── */
+.auth-hint {
+  background: #f0faf3;
+  border: 1px solid #a7d9b8;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #1a6b3c;
+}
+.auth-hint p { margin: 2px 0; }

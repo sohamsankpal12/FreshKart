@@ -1,0 +1,208 @@
+.confirm-body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Banner ── */
+.confirm-banner {
+  background: linear-gradient(135deg, #1a6b3c, #2d8653);
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  color: #fff;
+}
+
+.confirm-icon-wrap {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.confirm-heading {
+  font-size: 26px;
+  font-weight: 900;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.confirm-sub {
+  font-size: 15px;
+  opacity: 0.88;
+  margin: 0 0 16px;
+}
+
+.confirm-order-id {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── Grid ── */
+.confirm-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .confirm-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Card ── */
+.confirm-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e7ede8;
+  padding: 24px;
+}
+
+.confirm-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a3c28;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Items ── */
+.confirm-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirm-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.confirm-item-img {
+  width: 54px; height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f3f4f6;
+  flex-shrink: 0;
+}
+
+.confirm-item-info { flex: 1; min-width: 0; }
+.confirm-item-name {
+  font-size: 13px; font-weight: 600; color: #111827;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.confirm-item-meta { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+.confirm-item-price { font-size: 14px; font-weight: 700; color: #1a3c28; flex-shrink: 0; }
+
+/* ── Total rows ── */
+.confirm-total-row {
+  display: flex; justify-content: space-between;
+  font-size: 14px; color: #374151; margin-bottom: 6px;
+}
+.confirm-total-row.grand {
+  font-size: 18px; font-weight: 800; color: #1a3c28; margin-top: 8px;
+}
+
+/* ── Address ── */
+.confirm-address { font-size: 14px; color: #374151; line-height: 1.7; }
+.confirm-address p { margin: 0; }
+.confirm-address-name { font-weight: 700; font-size: 15px; color: #111827; }
+
+/* ── Status steps ── */
+.confirm-status-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.status-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 18px;
+  position: relative;
+}
+
+.status-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 20px;
+  width: 2px;
+  height: calc(100% - 12px);
+  background: #e5e7eb;
+}
+
+.status-step.done:not(:last-child)::before {
+  background: #2d8653;
+}
+
+.status-step-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  background: #fff;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s;
+}
+
+.status-step.done .status-step-dot {
+  background: #2d8653;
+  border-color: #2d8653;
+}
+
+.status-step-label { font-size: 14px; font-weight: 600; }
+.status-step-sub   { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+
+/* ── Actions ── */
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-my-orders {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  background: #2d8653;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn-my-orders:hover { background: #236844; }
+
+.btn-keep-shopping {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background: #fff;
+  color: #374151;
+  border: 1.5px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-keep-shopping:hover { border-color: #2d8653; color: #2d8653; }
