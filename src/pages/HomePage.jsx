@@ -10,18 +10,10 @@ import './HomePage.css'
 
 const ALL = 'All'
 
-/*
-  Data loading strategy:
-  1. Pehle json-server (db.json) se fetch karne ki koshish karo → http://localhost:3001
-  2. Agar server nahi chal raha → staticProducts (src/data/products.js) fallback use karo
 
-  Iska matlab:
-  - Sirf db.json edit karo jab server chal raha ho
-  - Server nahi chal raha toh products.js se products aayenge
-*/
 async function fetchProducts() {
   try {
-    const res = await fetch('http://localhost:5000/api/products', { signal: AbortSignal.timeout(3000) })
+    const res = await fetch('https://freshkart-omx6.onrender.com/api/products', { signal: AbortSignal.timeout(3000) })
     if (!res.ok) throw new Error('bad response')
     const data = await res.json()
     // MongoDB returns categoryId as populated object {_id, name}

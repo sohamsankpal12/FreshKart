@@ -1,4 +1,4 @@
-const BASE = 'http://localhost:5000/api'
+const BASE = 'https://freshkart-omx6.onrender.com/api'
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE}${path}`, {
